@@ -53,7 +53,11 @@ export default function ProjectData({ project }) {
 
   return (
     <details ref={detailsRef} className="project-data" onToggle={handleToggle}>
-      <summary onClick={captureLayout}>Inspect the data flow</summary>
+      <summary onClick={captureLayout}>
+        {project.dataFlowLabel
+          ? <>{project.dataFlowLabel} <span aria-hidden="true">↗</span></>
+          : 'Inspect the data flow'}
+      </summary>
       <div className="project-data-content">
         <p className="project-data-file">{project.visual.file}</p>
         {project.visual.code

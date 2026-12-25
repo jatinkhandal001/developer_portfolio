@@ -22,7 +22,7 @@ export default function Journey() {
               </div>
               <p className="timeline-description">{item.description}</p>
               <details className="timeline-details">
-                <summary>Role details</summary>
+                <summary>View role details</summary>
                 <ul>{item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
               </details>
             </div>

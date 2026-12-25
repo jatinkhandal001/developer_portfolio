@@ -27,7 +27,7 @@ export default function WorkSection() {
           <p className="section-index"><span>02</span> SELECTED SYSTEMS</p>
           <h2 id="work-heading">Work with<br /><em>a purpose.</em></h2>
         </div>
-        <p>Five practical builds across logistics, document automation, integrations, verification, and data science.</p>
+        <p>Four practical builds across logistics, document automation, integrations, and verification.</p>
       </header>
       <div className="project-window">
         <div className="project-track">
@@ -59,7 +59,7 @@ export default function WorkSection() {
                 <div className="project-actions">
                   <ProjectData project={project} />
                   <MagneticControl>
-                    <Link to={`/projects/${project.slug}/`} viewTransition onMouseEnter={prefetch(project)} onFocus={prefetch(project)}>
+                    <Link className="project-case-link" to={`/projects/${project.slug}/`} viewTransition onMouseEnter={prefetch(project)} onFocus={prefetch(project)}>
                       Case study <ArrowUpRight size={14} aria-hidden="true" />
                     </Link>
                   </MagneticControl>
@@ -75,7 +75,7 @@ export default function WorkSection() {
       </div>
       <div className="projects-annotation">
         <p><ArrowDownRight size={16} aria-hidden="true" /> Scroll to move through the collection</p>
-        <p>01 — 05 <span>·</span> PRACTICAL SOFTWARE</p>
+        <p>01 — 04 <span>·</span> PRACTICAL SOFTWARE</p>
       </div>
     </section>
   )

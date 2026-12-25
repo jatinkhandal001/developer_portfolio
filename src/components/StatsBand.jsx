@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { projects, stack } from '../data'
 
 const stats = [
-  { value: projects.length, suffix: '', label: 'Featured projects in my portfolio' },
+  { value: projects.length, suffix: '', label: 'Featured projects' },
   { value: stack.length, suffix: '', label: 'Technologies in my full-stack toolkit' },
 ]
 

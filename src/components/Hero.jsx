@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
-import { profile, profilePhoto } from '../data'
+import { education, profile, profilePhoto } from '../data'
 
 function AnimatedWord({ text, className }) {
   return (
@@ -39,8 +39,8 @@ export default function Hero() {
       <div className="hero-topline">
         <span className="hero-availability"><i /> {profile.availability} <b>Software / systems</b></span>
         <div className="hero-location-group">
-          <a className="hero-portfolio-link" href={profile.otherPortfolio} target="_blank" rel="noopener noreferrer" aria-label="Open other portfolio in a new tab" title="Other portfolio">
-            <span>Other portfolio</span><ArrowUpRight size={15} aria-hidden="true" />
+          <a className="hero-portfolio-link" href={profile.otherPortfolio} target="_blank" rel="noopener noreferrer" aria-label="Open legacy portfolio in a new tab" title="Legacy portfolio">
+            <span>Legacy portfolio</span><ArrowUpRight size={15} aria-hidden="true" />
           </a>
           <span className="hero-location">{profile.location} <b>26° 55′ N / 75° 47′ E</b></span>
         </div>
@@ -103,7 +103,7 @@ export default function Hero() {
         <div className="hero-facts" aria-label="Portfolio highlights">
           <span><b>04</b> selected systems</span>
           <span><b>AI + DS</b> degree</span>
-          <span><b>2026</b> internship track</span>
+          <span><b>{education.years.split(' — ')[1]}</b> graduation year</span>
         </div>
         <span className="hero-scroll-note">SCROLL TO EXPLORE <i /></span>
       </div>

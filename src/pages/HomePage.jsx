@@ -11,7 +11,6 @@ import Faq from '../components/Faq'
 import StatsBand from '../components/StatsBand'
 import CtaBand from '../components/CtaBand'
 import Terminal from '../components/Terminal'
-import FeaturedSection from '../sections/FeaturedSection'
 import { applyPageMetadata, getPageMetadata } from '../seo'
 import { site } from '../site'
 
@@ -40,7 +39,6 @@ export default function HomePage() {
       <HeroSection />
       <StatsBand />
       <WorkSection />
-      <FeaturedSection />
       <AboutSection />
       <TechSection />
       <Architecture />

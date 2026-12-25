@@ -23,6 +23,7 @@ export const projects = [
     desc: 'A logistics dashboard for managing trucks, dispatch and load assignments, replacing spreadsheet-based tracking.',
     decision: 'Clean full-stack split: a React/Vite frontend talking to an async FastAPI + MongoDB backend.',
     kind: 'Logistics dashboard',
+    dataFlowLabel: 'View data flow case study',
     problem: 'Truck, dispatch and load assignments were being tracked in spreadsheets.',
     approach: 'A React dashboard handles the day-to-day interface, while FastAPI validates requests with Pydantic and MongoDB stores the dispatch records.',
     features: ['Truck management', 'Dispatch tracking', 'Load assignment'],
@@ -31,6 +32,7 @@ export const projects = [
     desc: 'Parser for Indian GST invoices that maps varied field names into structured, validated data.',
     decision: 'Alias-driven field mapping with deterministic rules instead of LLM calls.',
     kind: 'Document extraction pipeline',
+    dataFlowLabel: 'View pipeline case study',
     problem: 'Indian GST invoices name the same fields in different ways, so the parser cannot rely on one fixed label per field.',
     approach: 'The invoice is read, field names are matched against an alias table, and a Python mapper normalises them into one validated structure.',
     features: ['Reads PDF invoices', 'Matches field-name aliases', 'Outputs validated JSON'],
@@ -45,20 +47,12 @@ export const projects = [
     visual: { file: 'oauth_flow.txt', rows: [['1. Authorise', 'OAuth 2.0'], ['2. Exchange code', 'FastAPI'], ['3. Campaign calls', 'Mailchimp API']] }, repo: null, demo: null },
   { id: 'id-card', title: 'Employee ID Card Generator & Verification', status: 'built', tags: ['React', 'FastAPI', 'QR', 'Pillow'],
     desc: 'Batch generation of print-ready ID cards with embedded QR codes for verification.',
-    decision: 'Server-side rendering with signed QR payloads so cards can be verified for tampering.',
+    decision: 'Server-side rendering with signed QR payloads to prevent tampering and ensure authenticity.',
     kind: 'Identity and verification tool',
     problem: 'Employee ID cards need to be produced in batches, ready to print, and checkable after they are issued.',
     approach: 'Cards are rendered on the server with Pillow. Each QR code carries an HMAC-signed payload, so an edited payload no longer matches its signature.',
     features: ['Batch card generation', 'Print-ready output', 'QR-based verification'],
-    visual: { file: 'badge_signer.py', lang: 'python', code: `# Sign the QR payload\ndef sign_credential(emp_id, role):\n    payload = f"{emp_id}:{role}"\n    sig = hmac.new(\n        SECRET_KEY,\n        payload.encode(),\n        hashlib.sha256\n    ).hexdigest()[:16]\n    return qrcode.make(f"{payload}:{sig}")` }, repo: null, demo: null },
-  { id: 'bioinformatics', title: 'Bioinformatics Data Platform', status: 'built', tags: ['React', 'Three.js', 'D3.js', 'FastAPI'],
-    desc: 'An interactive data visualization platform for genomic research, enabling researchers to explore gene sequences and protein structures in 3D.',
-    decision: 'Built with React Three Fiber for immersive 3D visualization and D3.js for detailed 2D charts, paired with a FastAPI backend for data processing.',
-    kind: 'Data visualization platform',
-    problem: 'Researchers struggle to interactively explore complex genomic data across multiple dimensions simultaneously.',
-    approach: 'A React Three Fiber canvas renders 3D molecular structures, while D3.js axes and brushes handle filtering and selection. FastAPI serves preprocessed data on demand.',
-    features: ['3D molecular visualization', 'D2 interactive charts', 'Real-time filtering', 'Bookmarkable views'],
-    visual: { file: 'bio_flow.txt', rows: [['Frontend', 'React · Three.js · D3'], ['Backend', 'FastAPI · Pydantic'], ['Data', 'Genomic datasets']] }, repo: 'https://github.com/jatinkhandal001/bioinformatics-platform', demo: 'https://bioinformatics-demo.netlify.app' }
+    visual: { file: 'badge_signer.py', lang: 'python', code: `# Sign the QR payload\ndef sign_credential(emp_id, role):\n    payload = f"{emp_id}:{role}"\n    sig = hmac.new(\n        SECRET_KEY,\n        payload.encode(),\n        hashlib.sha256\n    ).hexdigest()[:16]\n    return qrcode.make(f"{payload}:{sig}")` }, repo: null, demo: null }
 ]
 
 export const architectureFlows = [
@@ -216,7 +210,7 @@ export const experience = [
     ],
   },
   {
-    role: 'AI Azure Virtual Intern',
+    role: 'Azure AI Virtual Intern',
     company: 'Microsoft & Edunet Foundation (AICTE)',
     period: 'May 2025 — Jun 2025',
     location: 'Virtual',

@@ -1464,3 +1464,25 @@ small, code { font-size: var(--fs-xs); }
 }
 @media (min-width: 981px) and (max-width: 1100px) { .hero-role { max-width: 26rem; } }
 @media (max-width: 760px) { .project-visual .extract-output { display: none; } }
+
+/* Project actions: case study is the primary pill, data flow is an underlined toggle */
+.project-case-link { display: inline-flex; align-items: center; gap: .32rem; padding: .5rem 1rem; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); border-radius: 999px; color: var(--project-ink); font-size: var(--fs-xs); text-decoration: none; transition: color .2s ease, border-color .2s ease; }
+.project-case-link:hover { border-color: var(--cobalt); color: var(--cobalt); }
+.project-data summary { text-decoration: underline; text-underline-offset: .3em; }
+.project-data summary:hover { color: var(--cobalt); }
+
+/* Role details toggle reads as a link */
+.timeline-details summary { width: fit-content; color: var(--cobalt); text-underline-offset: .3em; }
+.timeline-details summary:hover { text-decoration: underline; }
+
+/* Experience: title above a centred, wider timeline instead of a side rail */
+.journey-section { grid-template-columns: minmax(0, 1fr); }
+.journey-section > h2, .journey-section > .sec-body { width: 100%; max-width: 62rem; justify-self: center; }
+
+/* About statement sits at the same size as the other section headings */
+.about-section .big { font-size: var(--fs-2xl); line-height: 1.15; }
+@media (max-width: 620px) { .about-section .big { font-size: var(--fs-xl); } }
+
+/* Stat cards */
+.stats-band ul { gap: 1rem; border-top: 0; }
+.stats-band li, .stats-band li + li { padding: 1.3rem 1.4rem; border: 1px solid var(--line); border-left: 3px solid var(--cobalt); background: color-mix(in srgb, var(--paper) 76%, var(--paper-alt)); }
